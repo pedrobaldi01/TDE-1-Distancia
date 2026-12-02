@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DistanciaApp.MainPage"
+             BackgroundColor="#2B51CC"
+             SafeAreaEdges="All"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="Keyboard" Value="Numeric" />
+            <Setter Property="FontFamily" Value="OpenSansRegular" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#1B2240" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+            <Setter Property="MaxLength" Value="10" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Distância entre Dois Pontos" FontSize="22"
+                   HorizontalTextAlignment="Center" Margin="0,0,0,20" />
+
+            <Label Text="Ponto A" FontSize="16" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+                <Label Text="X₁" />
+                <Label Grid.Column="1" Text="Y₁" />
+                <Entry Grid.Row="1" x:Name="txX1" AutomationId="CoordenadaX1"
+                       SemanticProperties.Description="X do Ponto A" HandlerChanged="Coordenada_HandlerChanged" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="txY1" AutomationId="CoordenadaY1"
+                       SemanticProperties.Description="Y do Ponto A" HandlerChanged="Coordenada_HandlerChanged" />
+            </Grid>
+
+            <Label Text="Ponto B" FontSize="16" FontAttributes="Bold" Margin="0,6,0,0" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="4">
+                <Label Text="X₂" />
+                <Label Grid.Column="1" Text="Y₂" />
+                <Entry Grid.Row="1" x:Name="txX2" AutomationId="CoordenadaX2"
+                       SemanticProperties.Description="X do Ponto B" HandlerChanged="Coordenada_HandlerChanged" />
+                <Entry Grid.Row="1" Grid.Column="1" x:Name="txY2" AutomationId="CoordenadaY2"
+                       SemanticProperties.Description="Y do Ponto B" HandlerChanged="Coordenada_HandlerChanged" />
+            </Grid>
+
+            <Button Text="Calcular Distância" AutomationId="CalcularDistancia"
+                    HorizontalOptions="Center" Margin="0,10" WidthRequest="200"
+                    Clicked="btCalcular_Clicked" />
+
+            <Label Text="Resultado" FontSize="22" FontAttributes="Bold" />
+            <Label x:Name="lbResultado" AutomationId="ResultadoDistancia" FontSize="16" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
